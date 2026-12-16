@@ -1,0 +1,14 @@
+{
+  "name": "waysafe",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently --kill-others-on-fail \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "backend\\venv\\Scripts\\python.exe backend\\app.py",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "test:backend": "backend\\venv\\Scripts\\python.exe -m unittest discover -s backend\\tests"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

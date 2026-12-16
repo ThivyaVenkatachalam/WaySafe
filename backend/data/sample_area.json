@@ -1,0 +1,16 @@
+{"_notice":"SAMPLE DATA: a manually curated test area, not real survey data.","name":"Sample test area","center":[12.9912,80.2345],
+"stops":[{"id":"st1","name":"Main Gate Stop","lat":12.9916,"lon":80.2336,"segment":"s1"},{"id":"st2","name":"Library Stop","lat":12.9898,"lon":80.2345,"segment":"s4"},
+{"id":"st3","name":"Hostel Stop","lat":12.9932,"lon":80.2358,"segment":"s3"},{"id":"st4","name":"Market Stop","lat":12.9903,"lon":80.2325,"segment":"s7"},
+{"id":"st5","name":"Circle Stop","lat":12.9920,"lon":80.2370,"segment":"s8"},{"id":"st6","name":"Clinic Stop","lat":12.9890,"lon":80.2362,"segment":"s9"}],
+"segments":[
+{"id":"s1","name":"Main Road west","pts":[[12.9916,80.2336],[12.9921,80.2346]],"attrs":{"footpath":80,"lighting":70,"crossing":60},"last_surveyed":"2026-09-01"},
+{"id":"s2","name":"Main Road centre","pts":[[12.9921,80.2346],[12.9930,80.2351]],"attrs":{"footpath":70,"lighting":40,"crossing":50},"last_surveyed":"2026-09-01"},
+{"id":"s3","name":"Main Road east","pts":[[12.9930,80.2351],[12.9932,80.2358]],"attrs":{"footpath":75,"lighting":60,"crossing":70},"last_surveyed":"2026-09-01"},
+{"id":"s4","name":"Library Lane 1","pts":[[12.9916,80.2336],[12.9898,80.2345]],"attrs":{"footpath":55,"lighting":80,"crossing":65},"last_surveyed":"2026-09-01"},
+{"id":"s5","name":"Library Lane 2","pts":[[12.9898,80.2345],[12.9899,80.2352]],"attrs":{"footpath":60,"lighting":75,"crossing":40},"last_surveyed":"2026-09-01"},
+{"id":"s6","name":"Library Lane 3","pts":[[12.9899,80.2352],[12.9915,80.2356],[12.9932,80.2358]],"attrs":{"footpath":65,"lighting":70,"crossing":60},"last_surveyed":"2026-09-01"},
+{"id":"s7","name":"Market Road","pts":[[12.9903,80.2325],[12.9916,80.2336]],"attrs":{"footpath":65,"lighting":55,"crossing":45},"last_surveyed":"2026-09-01"},
+{"id":"s8","name":"East Ring","pts":[[12.9932,80.2358],[12.9920,80.2370]],"attrs":{"footpath":85,"lighting":85,"crossing":80},"last_surveyed":"2026-09-01"},
+{"id":"s9","name":"South Road","pts":[[12.9898,80.2345],[12.9890,80.2362]],"attrs":{"footpath":50,"lighting":45},"last_surveyed":"2025-01-10"}],
+"routes":[{"id":"r1","name":"Via Main Road","from":"st1","to":"st3","segments":["s1","s2","s3"]},{"id":"r2","name":"Via Library Lane","from":"st1","to":"st3","segments":["s4","s5","s6"]},
+{"id":"r3","name":"Market to Hostel via Main Road","from":"st4","to":"st3","segments":["s7","s1","s2","s3"]},{"id":"r4","name":"Market to Hostel via Library Lane","from":"st4","to":"st3","segments":["s7","s4","s5","s6"]}]}
