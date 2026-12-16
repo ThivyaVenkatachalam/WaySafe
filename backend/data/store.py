@@ -43,6 +43,13 @@ class Store:
         t = fr.now(); rid = self.x("INSERT INTO reports(category,severity,description,lat,lon,photo,created_at,updated_at,valid_until,user_id) VALUES(?,?,?,?,?,?,?,?,?,?)",
                                    (cat, sev, desc, lat, lon, photo, fr.iso(t), fr.iso(t), fr.valid_until(cat, t), uid)); return rid
     def confirm(self, rid): self.x("UPDATE reports SET confirmations=confirmations+1, updated_at=? WHERE id=?", (fr.iso(fr.now()), rid))
-    def set_status(self, rid, status, vu): self.x("UPDATE reports SET status=?, updated_at=?, valid_until=? WHERE id=?", (status, fr.iso(fr.now()), vu, rid))
+    def set_status(self, rid, status, vu, actor, note=""):
+        c = sqlite3.connect(self.path)
+        try:
+            with c:
+                ts = fr.iso(fr.now())
+                c.execute("UPDATE reports SET status=?, updated_at=?, valid_until=? WHERE id=?", (status, ts, vu, rid))
+                c.execute("INSERT INTO history(report_id,ts,action,actor,note) VALUES(?,?,?,?,?)", (rid, ts, status, actor, note))
+        finally: c.close()
     def log(self, rid, action, actor, note=""): self.x("INSERT INTO history(report_id,ts,action,actor,note) VALUES(?,?,?,?,?)", (rid, fr.iso(fr.now()), action, actor, note))
     def history(self, rid): return self.q("SELECT ts,action,actor,note FROM history WHERE report_id=? ORDER BY ts,id", (rid,))

@@ -4,4 +4,6 @@
 __pycache__/
 *.pyc
 venv/
+backend/uploads/*
+!backend/uploads/.gitkeep
 .DS_Store

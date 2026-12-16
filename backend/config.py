@@ -2,9 +2,13 @@
 import os
 BASE = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.environ.get("WAYSAFE_DB", os.path.join(BASE, "data", "waysafe.db"))
+DATABASE_URL = os.environ.get("WAYSAFE_DATABASE_URL", "")
+PHOTO_STORAGE = os.environ.get("WAYSAFE_PHOTO_STORAGE", "local")
 UPLOAD_DIR = os.path.join(BASE, "uploads"); ALLOWED_EXT = {"jpg", "jpeg", "png", "webp"}; MAX_UPLOAD_BYTES = 5 * 1024 * 1024
 SECRET = os.environ.get("WAYSAFE_SECRET", "dev-only-change-me")
 ADMIN_EMAIL = "admin@waysafe.local"; ADMIN_PASSWORD = os.environ.get("WAYSAFE_ADMIN_PASSWORD", "ChangeMe!2027")
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.1-flash-lite")
 # category: (base penalty, validity days or None, factor group F/L/C/H, per-profile multiplier)
 CATS = {
  "damaged_footpath": (18, None, "F", {"ped": 1.6, "rider": .3}), "missing_footpath": (20, None, "F", {"ped": 1.6, "rider": .2}),
